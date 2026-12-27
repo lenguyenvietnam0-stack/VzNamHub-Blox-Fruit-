@@ -1,4 +1,4 @@
-pcall(function()
+local success, err = pcall(function()
     local url
 
     if game.GameId == 994732206 then
@@ -9,3 +9,11 @@ pcall(function()
 
     loadstring(game:HttpGet(url))()
 end)
+
+if not success then
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "VzNamHub Error",
+        Text = tostring(err),
+        Duration = 10
+    })
+end
