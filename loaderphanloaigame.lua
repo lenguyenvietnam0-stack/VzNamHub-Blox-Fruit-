@@ -1,5 +1,5 @@
 local games = {
-    [2753915549] = "https://example.com/bloxfruits.lua",
+    [2753915549] = "https://raw.githubusercontent.com/lenguyenvietnam0-stack/VzNamHub-Blox-Fruit-/refs/heads/main/loadervznamhub.lua",
     [4442272183] = "https://example.com/game2.lua",
 }
 
