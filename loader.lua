@@ -38,6 +38,26 @@ local function log(text, ok)
 	end)
 end
 
+-- Dem tung lop: moi lan co code goi loadstring thi bao lop do tai duoc hay loi
+-- (khong phai sua hay ma hoa lai cac loader ben trong)
+local real = loadstring
+local layer = 0
+
+getgenv().loadstring = function(code, chunkname)
+	layer += 1
+
+	local id = layer
+	local chunk, problem = real(code, chunkname)
+
+	if chunk then
+		log("Lớp " .. id .. ": tải thành công", true)
+	else
+		log("Lớp " .. id .. ": lỗi - " .. tostring(problem) .. " | nhận: " .. string.sub(tostring(code), 1, 100), false)
+	end
+
+	return chunk, problem
+end
+
 local function load(name, source)
 	local ok, code = pcall(function()
 		if string.sub(source, 1, 4) == "http" then
@@ -59,7 +79,7 @@ local function load(name, source)
 		return false
 	end
 
-	local chunk, syntax = loadstring(code, "=" .. name)
+	local chunk, syntax = real(code, "=" .. name)
 
 	if not chunk then
 		log(name .. ": lỗi cú pháp - " .. tostring(syntax), false)
