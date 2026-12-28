@@ -3,7 +3,7 @@
 
 -- Sua o day: ten + link (hoac ten file trong workspace), chay theo thu tu tu tren xuong
 local DANH_SACH = {
-	{ "VzNamHub", "https://gist.githubusercontent.com/lenguyenvietnam0-stack/273e9d2caa2b1804719dbe26a03258e3/raw/701b3308766a562bebf74ace748ef415cd8e5510/loader.lua" },
+	{ "VzNamHub", "https://gist.githubusercontent.com/lenguyenvietnam0-stack/6f16694b4ab7e987e43ff9efbd20e617/raw/2d3245b40b8f25afb2e32482449f58fd71c1eba9/loader.lua" },
 }
 
 local FILE = "VzNamHub_LoaderLog.txt"
